@@ -18,7 +18,9 @@ TAG_VALUE_RE = re.compile(r"^[A-Za-z0-9]{4}$")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Generate VFJ corpus feature coverage metadata.")
+    parser = argparse.ArgumentParser(
+        description="Generate VFJ corpus feature coverage metadata."
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--corpus-dir", type=Path, default=CORPUS)
     return parser.parse_args(argv)
@@ -115,7 +117,9 @@ def build_report(corpus_root: Path) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     report = build_report(args.corpus_dir)
-    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    args.output.write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     print(f"Wrote {args.output}")
     return 0
 

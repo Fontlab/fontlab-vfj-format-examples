@@ -7,6 +7,7 @@ project uses semantic versioning from git tags.
 ## [Unreleased]
 
 ### Added
+
 - `pyproject.toml` pinning the validator's runtime deps and a `pytest` dev group
   under `uv` (`[tool.uv] package = false` — this stays a data repo, not a package).
 - `tests/` pytest suite: `test_corpus_integrity.py` (file count, JSON
@@ -22,6 +23,7 @@ project uses semantic versioning from git tags.
 - `docs/assets/icon.png` — project icon (line-art, under 500 KB).
 
 ### Changed
+
 - CI (`validate.yml`) split into two jobs — schema-independent **integrity**
   (always runs, gates manifest freshness) and token-gated **schema** — with all
   actions pinned to commit SHAs and the Python setup migrated to `uv`.

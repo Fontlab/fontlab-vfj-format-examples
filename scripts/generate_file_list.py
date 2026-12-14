@@ -11,6 +11,7 @@ Usage:
     python scripts/generate_file_list.py            # rewrite vfj-files.txt
     python scripts/generate_file_list.py --check     # exit 1 if out of date
 """
+
 from __future__ import annotations
 
 import argparse

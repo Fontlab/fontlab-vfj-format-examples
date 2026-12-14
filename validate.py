@@ -20,6 +20,7 @@ Requirements:
     pip install jsonschema referencing
     (jsonschema >= 4.18 for draft-2020-12 support via referencing)
 """
+
 from __future__ import annotations
 
 import argparse
@@ -64,7 +65,9 @@ def load_json(path: Path) -> object:
         with path.open("r", encoding="utf-8") as handle:
             return json.load(handle)
     except json.JSONDecodeError as error:
-        raise ValueError(f"JSON parse error at line {error.lineno}, column {error.colno}: {error.msg}") from error
+        raise ValueError(
+            f"JSON parse error at line {error.lineno}, column {error.colno}: {error.msg}"
+        ) from error
 
 
 def validate_file(path: Path, validator) -> ValidationResult:
@@ -102,14 +105,18 @@ def iter_corpus_files(corpus_root: Path) -> list[Path]:
 def parse_args(argv: list[str]) -> argparse.Namespace:
     """Parse CLI arguments."""
 
-    parser = argparse.ArgumentParser(description="Validate VFJ corpus against JSON Schema")
+    parser = argparse.ArgumentParser(
+        description="Validate VFJ corpus against JSON Schema"
+    )
     parser.add_argument("--schema", help="Path to vfj.bundle.schema.json")
     parser.add_argument(
         "--corpus-dir",
         default=str(THIS / "corpus"),
         help="Corpus root to scan recursively for .vfj files",
     )
-    parser.add_argument("--quiet", action="store_true", help="Only print the final summary")
+    parser.add_argument(
+        "--quiet", action="store_true", help="Only print the final summary"
+    )
     return parser.parse_args(argv)
 
 
@@ -140,7 +147,11 @@ def main(argv: list[str]) -> int:
         print(f"Corpus: {corpus_root}")
         print("Mode: strict")
         for result in results:
-            rel = result.path.relative_to(corpus_root) if result.path.is_relative_to(corpus_root) else result.path
+            rel = (
+                result.path.relative_to(corpus_root)
+                if result.path.is_relative_to(corpus_root)
+                else result.path
+            )
             status = "PASS" if result.passed else "FAIL"
             print(f"{status} {rel}")
             for message in result.errors[:10]:

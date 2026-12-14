@@ -7,6 +7,7 @@ repo; point ``VFJ_SCHEMA`` (or a sibling checkout) at it. When the schema is
 not reachable the module skips, so contributors without spec access still get a
 green ``pytest`` from the schema-independent integrity checks.
 """
+
 from __future__ import annotations
 
 import sys
@@ -21,7 +22,9 @@ import validate  # noqa: E402
 
 # Common locations the schema turns up in: an explicit env var, a sibling
 # checkout of the spec repo, or a local checkout inside this repo.
-_SIBLING = ROOT.parent / "fontlab-vfj-file-format-spec" / "schema" / "vfj.bundle.schema.json"
+_SIBLING = (
+    ROOT.parent / "fontlab-vfj-file-format-spec" / "schema" / "vfj.bundle.schema.json"
+)
 _LOCAL = ROOT / "fontlab-vfj-file-format-spec" / "schema" / "vfj.bundle.schema.json"
 
 

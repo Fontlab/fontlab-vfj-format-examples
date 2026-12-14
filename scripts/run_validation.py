@@ -16,9 +16,15 @@ VALIDATOR = ROOT / "validate.py"
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse command-line arguments for the validation wrapper."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--schema", type=Path, help="Explicit vfj.bundle.schema.json path")
-    parser.add_argument("--corpus-dir", type=Path, help="Corpus or subset directory to validate")
-    parser.add_argument("--quiet", action="store_true", help="Only print the final summary")
+    parser.add_argument(
+        "--schema", type=Path, help="Explicit vfj.bundle.schema.json path"
+    )
+    parser.add_argument(
+        "--corpus-dir", type=Path, help="Corpus or subset directory to validate"
+    )
+    parser.add_argument(
+        "--quiet", action="store_true", help="Only print the final summary"
+    )
     return parser.parse_args(argv)
 
 

@@ -14,8 +14,14 @@ MANIFEST = ROOT / "vfj-files.txt"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run an external parity command for each VFJ fixture.")
-    parser.add_argument("command", nargs="+", help="Command to run; use {vfj} as the fixture placeholder")
+    parser = argparse.ArgumentParser(
+        description="Run an external parity command for each VFJ fixture."
+    )
+    parser.add_argument(
+        "command",
+        nargs="+",
+        help="Command to run; use {vfj} as the fixture placeholder",
+    )
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--output", type=Path, default=ROOT / "parity-results.json")
     parser.add_argument("--fail-fast", action="store_true")
@@ -42,7 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     for entry in manifest_entries(args.manifest):
         fixture = ROOT / entry
         command = command_for_fixture(args.command, fixture)
-        completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=False)
+        completed = subprocess.run(
+            command, cwd=ROOT, text=True, capture_output=True, check=False
+        )
         record = {
             "path": entry,
             "command": command,

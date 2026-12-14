@@ -23,12 +23,12 @@ actually shipped.
 
 The corpus lives under `corpus/`, split into four buckets by license:
 
-| Bucket | License | What it holds |
-|---|---|---|
-| `cc0/` | Creative Commons Zero | Public-domain display and text faces, several variable |
-| `apache/` | Apache 2.0 | Google-family scripts — Zotosans across 60+ writing systems |
-| `ofl/` | SIL Open Font License | Variable families, STIX/Castoro math and text |
-| `fontlab-eula/` | FontLab EULA | Tutorial fonts exercising legacy and edge-case workflows |
+| Bucket          | License               | What it holds                                               |
+| --------------- | --------------------- | ----------------------------------------------------------- |
+| `cc0/`          | Creative Commons Zero | Public-domain display and text faces, several variable      |
+| `apache/`       | Apache 2.0            | Google-family scripts — Zotosans across 60+ writing systems |
+| `ofl/`          | SIL Open Font License | Variable families, STIX/Castoro math and text               |
+| `fontlab-eula/` | FontLab EULA          | Tutorial fonts exercising legacy and edge-case workflows    |
 
 The exact file list is generated, never hand-edited — see
 [`vfj-files.txt`](https://github.com/Fontlab/fontlab-vfj-format-examples/blob/main/vfj-files.txt)

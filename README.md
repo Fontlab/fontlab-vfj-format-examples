@@ -9,6 +9,7 @@ and test cases for FontLab's JSON-based font format.
 The corpus is organized by license type in the `corpus/` directory:
 
 ### CC0 (Creative Commons Zero — Public Domain)
+
 - **Designer**: Sora Sagano — cosm, deco, medi, veni, vize, plum (variable & italic variants)
 - **Designer**: Echo Heo — baar
 - **Designer**: Dmitriy Sychiov — star
@@ -16,12 +17,14 @@ The corpus is organized by license type in the `corpus/` directory:
 - **Credits**: OCR fonts by Retorillo & Jonh Sauter — ocra
 
 ### Apache License 2.0
+
 - **Designer**: Christian Robertson — boto (variable font)
 - **Designer**: Astigmatic (AOETI) — cafe, fest, hint, zotoemoji
 - **Designer**: Google Fonts (Monotype Design Team) — extensive Zotosans (writing systems across 60+ scripts)
 - **Designer**: Google Fonts (Danh Hong) — Zotoserif Indic scripts (Lao, Khmer)
 
 ### SIL Open Font License (OFL)
+
 - **Designer**: Eduardo Tunni — club (variable font)
 - **Designer**: Philippe Cochy — ptit
 - **Designer**: Carrois Corporate & Edenspiekermann AG — rafi (variable & italic)
@@ -31,7 +34,8 @@ The corpus is organized by license type in the `corpus/` directory:
 - **Designer**: John Hudson, Ross Mills, Paul Hanslow — STIX (Tiro Typeworks), Castoro
 
 ### FontLab EULA (Educational/Tutorial)
-- **Designer**: Dave Lawrence — cal-* series (learning/tutorial examples covering family setup,
+
+- **Designer**: Dave Lawrence — cal-\* series (learning/tutorial examples covering family setup,
   weight/width axes, kerning, hinting, path operations, style groups, and more)
 
 ## File Listing
@@ -87,6 +91,7 @@ font, and the per-file [corpus index](docs/corpus-index.md).
 ## Format Information
 
 VFJ (Variable Font JSON) is FontLab's native JSON-based font format that serves as:
+
 - A human-readable interchange format for fonts
 - A structured representation of font data including glyphs, contours, components, axes,
   masters, instances, hints, and metadata

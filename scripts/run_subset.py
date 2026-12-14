@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # this_file: scripts/run_subset.py
 """Validate a named subset manifest by materializing a temporary corpus tree."""
+
 from __future__ import annotations
 
 import argparse
@@ -19,8 +20,12 @@ SUBSETS = ROOT / "subsets"
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate a named VFJ corpus subset.")
     parser.add_argument("subset", help="Subset name, for example: variable")
-    parser.add_argument("--schema", type=Path, help="Explicit vfj.bundle.schema.json path")
-    parser.add_argument("--quiet", action="store_true", help="Only print the final summary")
+    parser.add_argument(
+        "--schema", type=Path, help="Explicit vfj.bundle.schema.json path"
+    )
+    parser.add_argument(
+        "--quiet", action="store_true", help="Only print the final summary"
+    )
     return parser.parse_args(argv)
 
 
@@ -28,7 +33,9 @@ def manifest_path(name: str) -> Path:
     path = SUBSETS / f"{name}.txt"
     if not path.exists():
         available = ", ".join(sorted(p.stem for p in SUBSETS.glob("*.txt")))
-        raise FileNotFoundError(f"unknown subset '{name}'. Available subsets: {available}")
+        raise FileNotFoundError(
+            f"unknown subset '{name}'. Available subsets: {available}"
+        )
     return path
 
 
@@ -49,7 +56,6 @@ def make_subset_tree(entries: list[str], target: Path) -> None:
         destination = target / entry
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
-
 
 
 def main(argv: list[str] | None = None) -> int:

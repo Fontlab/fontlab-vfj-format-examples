@@ -53,13 +53,13 @@ VFJ_SCHEMA=/path/to/schema/vfj.bundle.schema.json uv run pytest
 
 `subsets/` holds curated manifests for faster, targeted checks:
 
-| Subset | Purpose |
-|---|---|
-| `minimal.txt` | Small smoke-test set across license buckets |
-| `static.txt` / `variable.txt` | Static vs. variable coverage |
-| `complex.txt` / `edge-cases.txt` | Richer parser and round-trip stress |
-| `legacy.txt` | FontLab tutorial/EULA legacy workflows |
-| `templated.txt` | Intentionally empty until real templated fixtures land |
+| Subset                           | Purpose                                                |
+| -------------------------------- | ------------------------------------------------------ |
+| `minimal.txt`                    | Small smoke-test set across license buckets            |
+| `static.txt` / `variable.txt`    | Static vs. variable coverage                           |
+| `complex.txt` / `edge-cases.txt` | Richer parser and round-trip stress                    |
+| `legacy.txt`                     | FontLab tutorial/EULA legacy workflows                 |
+| `templated.txt`                  | Intentionally empty until real templated fixtures land |
 
 ```bash
 python scripts/run_subset.py variable --schema /path/to/schema/vfj.bundle.schema.json

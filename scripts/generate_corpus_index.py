@@ -12,6 +12,7 @@ Usage:
     python scripts/generate_corpus_index.py            # rewrite the page
     python scripts/generate_corpus_index.py --check     # exit 1 if stale
 """
+
 from __future__ import annotations
 
 import argparse
@@ -57,7 +58,11 @@ say, kerning or multiple axes.
 def render(report: dict) -> str:
     """Return the full Markdown page for the given coverage report."""
 
-    header = "| File | License | Variable | " + " | ".join(name for name, _ in FEATURE_COLUMNS) + " |"
+    header = (
+        "| File | License | Variable | "
+        + " | ".join(name for name, _ in FEATURE_COLUMNS)
+        + " |"
+    )
     divider = "|" + "---|" * (3 + len(FEATURE_COLUMNS))
     lines = [
         FRONT_MATTER,
@@ -69,7 +74,11 @@ def render(report: dict) -> str:
     ]
     for entry in report["files"]:
         counts = entry["counts"]
-        cells = [f"`{entry['path']}`", entry["license_bucket"], "yes" if entry["is_variable"] else "no"]
+        cells = [
+            f"`{entry['path']}`",
+            entry["license_bucket"],
+            "yes" if entry["is_variable"] else "no",
+        ]
         cells.extend(str(counts[key]) for _, key in FEATURE_COLUMNS)
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
@@ -79,7 +88,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse command-line arguments."""
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Verify the page is current without rewriting it")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify the page is current without rewriting it",
+    )
     return parser.parse_args(argv)
 
 
@@ -93,7 +106,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         actual = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         if actual != expected:
-            print("docs/corpus-index.md is out of date; run scripts/generate_corpus_index.py", file=sys.stderr)
+            print(
+                "docs/corpus-index.md is out of date; run scripts/generate_corpus_index.py",
+                file=sys.stderr,
+            )
             return 1
         print("docs/corpus-index.md is up to date")
         return 0

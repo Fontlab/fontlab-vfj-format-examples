@@ -7,6 +7,7 @@ generated manifests (``vfj-files.txt`` and ``feature-coverage.json``) stay in
 sync with the corpus tree. The strict schema-conformance pass lives in
 ``test_schema_conformance.py`` and skips when the schema is absent.
 """
+
 from __future__ import annotations
 
 import json
@@ -45,7 +46,9 @@ def test_every_bucket_is_known() -> None:
     assert buckets == LICENSE_BUCKETS
 
 
-@pytest.mark.parametrize("path", CORPUS_FILES, ids=lambda p: p.relative_to(CORPUS).as_posix())
+@pytest.mark.parametrize(
+    "path", CORPUS_FILES, ids=lambda p: p.relative_to(CORPUS).as_posix()
+)
 def test_vfj_parses_as_json(path: Path) -> None:
     """Each fixture is valid UTF-8 JSON."""
 
@@ -53,7 +56,9 @@ def test_vfj_parses_as_json(path: Path) -> None:
         json.load(handle)
 
 
-@pytest.mark.parametrize("path", CORPUS_FILES, ids=lambda p: p.relative_to(CORPUS).as_posix())
+@pytest.mark.parametrize(
+    "path", CORPUS_FILES, ids=lambda p: p.relative_to(CORPUS).as_posix()
+)
 def test_vfj_looks_like_a_font(path: Path) -> None:
     """Each fixture is a JSON object exposing a top-level ``font`` container."""
 
@@ -65,7 +70,9 @@ def test_vfj_looks_like_a_font(path: Path) -> None:
 def test_file_list_manifest_is_current() -> None:
     """``vfj-files.txt`` matches what the generator would produce."""
 
-    assert file_list.MANIFEST.read_text(encoding="utf-8") == file_list.corpus_manifest(CORPUS)
+    assert file_list.MANIFEST.read_text(encoding="utf-8") == file_list.corpus_manifest(
+        CORPUS
+    )
 
 
 def test_feature_coverage_is_current() -> None:
