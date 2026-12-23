@@ -1,8 +1,8 @@
 # VFJ Format Examples — FontLab JSON Font Format Corpus
 
-This repository contains a collection of `.vfj` (Variable Font JSON) files representing real-world
-fonts from various vendors under different open source licenses. These files serve as examples
-and test cases for FontLab's JSON-based font format.
+This corpus contains `.vfj` (Variable Font JSON) files for fonts under open
+licenses and tutorials under the FontLab EULA. Use them as examples and test
+fixtures for FontLab's JSON font format.
 
 ## Corpus Overview
 
@@ -10,18 +10,19 @@ The corpus is organized by license type in the `corpus/` directory:
 
 ### CC0 (Creative Commons Zero — Public Domain)
 
-- **Designer**: Sora Sagano — cosm, deco, medi, veni, vize, plum (variable & italic variants)
+- **Source designer**: Sora Sagano — cosm (upright and italic variable), plum (variable), deco, medi, veni, vize
 - **Designer**: Echo Heo — baar
 - **Designer**: Dmitriy Sychiov — star
-- **Designer**: Khalfani — pixa
-- **Credits**: OCR fonts by Retorillo & Jonh Sauter — ocra
+- **Source designer**: Khalfani — pixa
+- **Source credits**: Jonh Sauter, force4u, Retorillo — ocra
 
 ### Apache License 2.0
 
 - **Designer**: Christian Robertson — boto (variable font)
-- **Designer**: Astigmatic (AOETI) — cafe, fest, hint, zotoemoji
+- **Source designer**: Astigmatic (AOETI) — cafe, fest, hint
+- **Source**: Google Noto — zotoemoji
 - **Designer**: Google Fonts (Monotype Design Team) — extensive Zotosans (writing systems across 60+ scripts)
-- **Designer**: Google Fonts (Danh Hong) — Zotoserif Indic scripts (Lao, Khmer)
+- **Source**: Google Noto — Zotoserif (Armenian, Georgian, Khmer, Lao)
 
 ### SIL Open Font License (OFL)
 
@@ -40,7 +41,7 @@ The corpus is organized by license type in the `corpus/` directory:
 
 ## File Listing
 
-For a complete list of all `.vfj` files, see `vfj-files.txt` in the repository root.
+For a complete list of all `.vfj` files, see [`vfj-files.txt`](vfj-files.txt).
 
 ## Corpus subsets and coverage tooling
 
@@ -52,16 +53,18 @@ The `subsets/` directory contains curated manifests for fast downstream checks:
 - `legacy.txt` — FontLab tutorial/EULA examples that exercise legacy workflows
 - `templated.txt` — intentionally empty until real templated VFJ fixtures are supplied
 
-Helper scripts live in `scripts/`:
+Run these commands from the repository root with Python 3.12 or later.
+Replace `path/to/vfj.bundle.schema.json` with the path to your copy of the
+bundle schema.
 
 ```bash
 # Run strict validation for the full corpus.
-python scripts/run_validation.py --schema /path/to/vfj.bundle.schema.json
+uv run python scripts/run_validation.py --schema path/to/vfj.bundle.schema.json
 
 # Validate one subset manifest.
-python scripts/run_subset.py variable --schema /path/to/vfj.bundle.schema.json
+uv run python scripts/run_subset.py variable --schema path/to/vfj.bundle.schema.json
 
-# Generate feature-coverage metadata for CI dashboards or downstream planning.
+# Generate feature-coverage metadata.
 python scripts/generate_coverage_report.py --output feature-coverage.json
 
 # Rebuild the generated manifests (file list + human-readable corpus index).
@@ -69,7 +72,7 @@ python scripts/generate_file_list.py
 python scripts/generate_corpus_index.py
 
 # Run an external parity command once downstream tools provide baselines.
-python scripts/parity_test.py "my-parity-tool --input {vfj}" --output parity-results.json
+python scripts/parity_test.py --output parity-results.json -- my-parity-tool --input '{vfj}'
 ```
 
 `generate_coverage_report.py` derives mechanical coverage metadata from VFJ content.
@@ -99,9 +102,8 @@ VFJ (Variable Font JSON) is FontLab's native JSON-based font format that serves 
 
 ## License Acknowledgments
 
-All fonts in this corpus are used with the permission of their respective creators under the
-terms of their specific licenses as listed above. Please refer to the individual font metadata
-for detailed copyright and licensing information.
+See the individual font metadata for copyright and license terms. The tutorial
+fixtures are covered by the FontLab EULA.
 
 ## Schema Validation
 
@@ -112,54 +114,62 @@ repository using `validate.py` in this repo.
 
 ### Running validation locally
 
-```bash
-# With the spec repo checked out as a sibling (auto-discovered):
-python validate.py
+Set up the environment with `uv sync --locked` from the repository root.
 
+```bash
 # With an explicit schema path:
-python validate.py --schema /path/to/fontlab-vfj-file-format-spec/schema/vfj.bundle.schema.json
+uv run python validate.py --schema path/to/vfj.bundle.schema.json
 
 # Or via the VFJ_SCHEMA environment variable:
-VFJ_SCHEMA=/path/to/vfj.bundle.schema.json python validate.py
+VFJ_SCHEMA=path/to/vfj.bundle.schema.json uv run python validate.py
 ```
 
-Dependencies are pinned in `pyproject.toml`; use `uv` for a reproducible env:
+`validate.py` tries `--schema` first, then `VFJ_SCHEMA`. Use `--corpus-dir` to
+scan a different directory and `--quiet` to show only the summary.
+
+`pyproject.toml` declares the dependency minimums. Use `uv.lock` for the
+resolved versions.
 
 ```bash
-uv sync
-VFJ_SCHEMA=/path/to/vfj.bundle.schema.json uv run pytest
+VFJ_SCHEMA=path/to/vfj.bundle.schema.json uv run pytest
 ```
 
-`requirements.txt` is retained for pip-only users (`pip install -r requirements.txt`).
+For the validator alone, `python -m pip install -r requirements.txt` installs
+`jsonschema>=4.18` and `referencing>=0.28` into the selected Python environment.
 
 `validate.py` exits 0 when all VFJ files pass strict validation, 1 on validation
-failures, and 2 if the schema cannot be found.
+failure or an empty corpus, and 2 if the schema cannot be found or the
+command line is invalid.
 
 ### Test suite
 
 `uv run pytest` runs two files: `tests/test_corpus_integrity.py` (file count,
-JSON parse-ability, and generated-manifest freshness — green without the private
-schema) and `tests/test_schema_conformance.py` (strict schema pass, which skips
-unless `VFJ_SCHEMA` or a sibling spec checkout is present).
+license buckets, JSON parsing, the top-level `font` key, and freshness of
+`vfj-files.txt` and `feature-coverage.json`) and `tests/test_schema_conformance.py`
+(strict schema validation). The conformance test checks `VFJ_SCHEMA`, then looks
+for the spec checkout alongside or inside this repository. It skips if it
+finds no schema.
 
-### CI
+### Pre-push and CI
 
-A GitHub Actions workflow (`.github/workflows/validate.yml`) runs on every push
-or pull request that touches the corpus, scripts, tests, manifests, or workflow.
-It has two jobs with actions pinned to commit SHAs:
+The pre-push gate runs this repository's tests and a lint check.
 
-- **integrity** — always runs. Confirms the generated manifests are current and
-  runs the schema-independent corpus-integrity tests.
-- **schema** — clones the private spec repo via a `SPEC_REPO_TOKEN` secret and
-  runs strict validation. If the secret is absent, it skips with an explicit
-  notice rather than silently running against a stale schema.
+A GitHub Actions workflow (`.github/workflows/validate.yml`) runs for pushes and
+pull requests that match its path filters. These include VFJ files, scripts,
+tests, subset manifests, `vfj-files.txt`, `feature-coverage.json`, and the
+workflow itself. Both jobs use Python 3.12 and actions pinned to commit SHAs.
+
+- **integrity** checks all three generated files and runs the
+  schema-independent corpus integrity tests.
+- **schema** checks out the public spec repository and runs strict validation
+  when `SPEC_REPO_TOKEN` is configured. Without the token, the job prints a
+  skip notice.
 
 ### Schema drift status
 
-As of 2026-05-13, the historical KD-1 through KD-22 and KD-99 schema-vs-corpus
-divergences are closed in `fontlab-vfj-file-format-spec`: all 130 VFJ files are
-expected to pass strict Draft 2020-12 validation. `known_failures.txt` is retained
-only as an empty quarantine placeholder for future temporary regressions.
+All 130 VFJ files are expected to pass strict Draft 2020-12 validation.
+`known_failures.txt` contains no fixture paths. The validator reports
+every schema error as a failure.
 
 If strict validation fails, treat it as a regression in either the corpus fixture
 or the VFJ schema and fix it in the owning repository. Do not reintroduce lenient

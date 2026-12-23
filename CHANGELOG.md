@@ -4,7 +4,23 @@ All notable changes to this corpus and its tooling are recorded here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the
 project uses semantic versioning from git tags.
 
-## [Unreleased]
+## 1.0.4 — 2026-12-23
+
+### Fixed
+
+- `validate.yml` runs again. GitHub rejected the file because step conditions
+  read `secrets` directly; the schema job now reads the token's presence from
+  its environment.
+- `feature-coverage.json` and `docs/corpus-index.md` again match their
+  generators. 1.0.3 had reformatted them.
+
+### Documentation
+
+- Corrected the validation and parity commands, schema discovery, and the
+  descriptions of corpus checks and license buckets.
+- Updated the public spec checkout, pre-push gate, and release checks in the docs.
+
+## [1.0.2] - 2026-07-05
 
 ### Added
 
@@ -33,14 +49,6 @@ project uses semantic versioning from git tags.
   local spec checkout, and parity artifacts.
 - `subsets/templated.txt` carries a comment explaining why it is intentionally
   empty.
-
-### Fixed
-
-- `validate.yml` runs again. GitHub rejected the file because step conditions
-  read `secrets` directly; the schema job now reads the token's presence from
-  its environment.
-- `feature-coverage.json` and `docs/corpus-index.md` again match their
-  generators. 1.0.3 had reformatted them.
 
 ## [1.0.1] - 2026-05-13
 

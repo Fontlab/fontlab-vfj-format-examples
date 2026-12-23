@@ -6,47 +6,46 @@ nav_order: 2
 
 # Validation
 
-The corpus earns its keep only if every file in it is known-good. Two layers
-enforce that: a strict JSON-Schema pass over the whole tree, and a pytest suite
-that also checks the corpus's own bookkeeping.
+Use the strict validator to check VFJ conformance and pytest to check corpus
+integrity. Run commands from the repository root with Python 3.12 or later
+and `uv`.
 
 ## Strict schema validation
 
 `validate.py` walks `corpus/`, loads every `.vfj`, and validates it against the
-Draft 2020-12 bundle schema from the private
+Draft 2020-12 bundle schema from the public
 [`fontlab-vfj-file-format-spec`](https://github.com/Fontlab/fontlab-vfj-file-format-spec)
-repo. There is no leniency: any schema error is a real failure. The historical
-`KD-1..KD-22` divergence catalog is closed, so `known_failures.txt` is expected
-to stay empty.
+repo. Every schema error fails validation. Replace the example schema path
+with the path to your copy of the bundle schema.
 
 ```bash
-# Explicit schema path...
-python validate.py --schema /path/to/schema/vfj.bundle.schema.json
+# Explicit schema path
+uv sync --locked
+uv run python validate.py --schema path/to/vfj.bundle.schema.json
 
-# ...or via the environment.
-export VFJ_SCHEMA=/path/to/schema/vfj.bundle.schema.json
-python validate.py
+# Schema path via the environment
+VFJ_SCHEMA=path/to/vfj.bundle.schema.json uv run python validate.py
 ```
 
-Exit codes: `0` all pass, `1` one or more fail, `2` schema not found (CI uses
-this to skip with a notice when the private schema isn't available).
+Exit code `0` means all files passed, `1` means a file failed or the corpus was
+empty, and `2` means the schema was missing or the command line was invalid.
+CI prints a notice and skips strict validation if `SPEC_REPO_TOKEN` is absent.
 
 ## The pytest suite
 
 `uv run pytest` runs two files:
 
 - `tests/test_corpus_integrity.py` — schema-independent. Confirms the file
-  count, that every fixture parses as JSON and carries a top-level `font`
-  container, and that the generated manifests (`vfj-files.txt`,
-  `feature-coverage.json`, `docs/corpus-index.md`) are current. This is green
-  even without spec access.
+  count and license buckets, parses each file as JSON, checks for a top-level
+  `font` key, and compares `vfj-files.txt` and `feature-coverage.json` with
+  generated data. The CI integrity job also checks `docs/corpus-index.md` and
+  compares the generated coverage report byte for byte.
 - `tests/test_schema_conformance.py` — the strict schema pass, in-process. It
-  **skips** unless the schema is reachable (via `VFJ_SCHEMA` or a sibling
-  `fontlab-vfj-file-format-spec/` checkout).
+  skips if it finds no schema. It checks `VFJ_SCHEMA`, then looks for a
+  `fontlab-vfj-file-format-spec/` checkout alongside or inside this repository.
 
 ```bash
-uv sync
-VFJ_SCHEMA=/path/to/schema/vfj.bundle.schema.json uv run pytest
+VFJ_SCHEMA=path/to/vfj.bundle.schema.json uv run pytest
 ```
 
 ## Subsets
@@ -62,7 +61,7 @@ VFJ_SCHEMA=/path/to/schema/vfj.bundle.schema.json uv run pytest
 | `templated.txt`                  | Intentionally empty until real templated fixtures land |
 
 ```bash
-python scripts/run_subset.py variable --schema /path/to/schema/vfj.bundle.schema.json
+uv run python scripts/run_subset.py variable --schema path/to/vfj.bundle.schema.json
 ```
 
 ## Coverage metadata
