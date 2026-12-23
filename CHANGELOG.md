@@ -34,6 +34,14 @@ project uses semantic versioning from git tags.
 - `subsets/templated.txt` carries a comment explaining why it is intentionally
   empty.
 
+### Fixed
+
+- `validate.yml` runs again. GitHub rejected the file because step conditions
+  read `secrets` directly; the schema job now reads the token's presence from
+  its environment.
+- `feature-coverage.json` and `docs/corpus-index.md` again match their
+  generators. 1.0.3 had reformatted them.
+
 ## [1.0.1] - 2026-05-13
 
 - Closed the historical KD-1..KD-22 / KD-99 schema divergence catalog; the full
